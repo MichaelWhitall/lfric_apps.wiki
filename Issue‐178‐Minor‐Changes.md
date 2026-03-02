@@ -37,22 +37,22 @@
 1. **Refactoring in [conv_sweep_compress.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-e10b5face2bd783f57812f88f2c9c2458ed5fdcdf5fbe81a4a6b821738d444b6)** (and its subsidiary subroutine `env_half_interp` in [env_half_mod.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-980c035585bc091e430ba9bef4e1faf0edae64f6782491537ae5ee6ab69fc299)).  A number of variables have been renamed and integer level indices rationalised in an attempt to make this area of code less confusing!  Note the `TEMPORARY CODE` comment in `env_half_interp`; this highlights a bug which affects downdrafts reaching the lowest model-level k=1; the environment virtual temperature at the "previous" model-level interface should still be interpolated between k and k+1 as usual, but is being wrongly set to the value at level k.  This will be fixed in a later pull-request...
 
 1. **Note the `TEMPORARY CODE` in [homog_conv_bl_ctl.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-41ec26c5983ef902c47bffd28820d1cceef43c608ea4ebc4483fd5c1c5e65f0a):**
-```
+    ```
             ! (only homogenize up to and including k-1 for downdrafts)
             if ( l_down ) then
               k_bl_top = k - 1
             else
               k_bl_top = k
             end if
-```
+    ```
     This relates to the comment added where the k-index passed into `save_par_bl_top` from [conv_sweep_ctl.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-5e663bddc6cbb4df33430d5bc24046258f5683bf376e13adafbd788bf0d15f29) has been changed:
-```
+    ```
             ! Note: the BL-top parcel is saved at the current
             ! full-level k.  However, it is actually now defined at the
             ! next model-level interface, which is just above for updrafts,
             ! just below for downdrafts.  Care needs to be taken to account
             ! for this difference correctly for both updrafts and downdrafts!
-```
+    ```
     Essentially, the existing code didn't account for this correctly, and setting 'k_bl_top' to k-1 for downdrafts in [homog_conv_bl_ctl.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-41ec26c5983ef902c47bffd28820d1cceef43c608ea4ebc4483fd5c1c5e65f0a) has had to be done to preserve a minor bug so-as to avoid changing KGO with the present branch.  This can be removed, fixing the bug, under a subsequent pull-request.
 
 1. **Refactoring in [mass_rearrange.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-329fe3f062f2644b7dfae97b4438f7add6f322d62278634ea012224f104095a7)**...  This subroutine redistributes environment primary-field values in the vertical as part of the "compensating subsidence" increment calculation.  The order in-which the fields are compressed and manipulated has been changed (you'll see various blocks of code which are all still there but have been deleted from one place and reinstated somewhere else).  The refactorings lodged here don't actually change anything, but have been done to facilitate a bug-fix to be lodged in a later pull-request.  This concerns what happens when, due to rounding-errors, the vertical rearrangement of mass ends up with tiny surplus and it isn't clear which model-level the leftover mass should be added to.  The existing code doesn't update the variable `layer_mass_k2_added` correctly on the rare occasions when this happens, which can cause very occasional spurious non-conservative increments to all the fields.
