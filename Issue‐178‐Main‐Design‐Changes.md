@@ -35,6 +35,7 @@
    * [conv_genesis_ctl.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-14f6dd723b43b31c75e2b0e3255c65e30276e43dfb215f10f2e22c28e15d7875)
    * [init_mass_moist_frac.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-18539e74d416c2a414078dcbb41a4c53bcd67d7f656b27826dc5334fe00eff2f)
    * [conv_sweep_ctl.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-5e663bddc6cbb4df33430d5bc24046258f5683bf376e13adafbd788bf0d15f29)
+   * [calc_init_mass.F90](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.0_comorph_refact#diff-311b581164ecbc387da7fd52eaf003e3e9646b2cabda58cdd6d199378bcd8a1a)
 
 1. ### Changes to facilitate cloud-shell downdrafts
 
