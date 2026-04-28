@@ -43,7 +43,7 @@ This porting and reformatting can be done in the following stages:
      `ml use ~lfricadmin/lmod`\
      `ml lfric`\
      `make clean html`\
-     The built lfric_apps documentation can then be viewed:
+     The built lfric_apps documentation can then be viewed:\
      `firefox build/html/index.html &`
 
    - In most cases, you'll likely need to manually fix a few other formatting issues that are one-offs or didn't lend themselves to automation via python scripts.  Check the output from the above make of the docs for errors or warnings (the make prints these directly to your terminal when you run it; it usually still succeeds even if there are errors, but parts of the doc may not display correctly).
