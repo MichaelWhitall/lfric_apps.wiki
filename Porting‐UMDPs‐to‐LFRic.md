@@ -49,7 +49,9 @@ This porting and reformatting can be done in the following stages:
    - In most cases, you'll likely need to manually fix a few other formatting issues that are one-offs or didn't lend themselves to automation via python scripts.  Check the output from the above make of the docs for errors or warnings (the make prints these directly to your terminal when you run it; it usually still succeeds even if there are errors, but parts of the doc may not display correctly).
 
    - If you want to share a link to the docs built from your branch (e.g. so people reviewing your change can see it), copy the built html into your public_html directory:\
-     `mkdir ~/public_html/<my_branch_html>
+     `mkdir ~/public_html/<my_branch_html>`\
      `cp -r <my_lfric_apps_clone_dir>/documentation/build/html/* ~/public_html/<my_branch_html>/.`\
      The built doc can then be viewed in a web-browser from windows at:\
      `https://wwwspice/~user.name/<my_branch_html>/science_guide/<science_section_name>/<filename>.html`
+
+Once you've followed all the above steps to take care of the change in format from latex to ReST, got the document to build, and checked that it all looks OK... Unfortunately there is still much work to do!  Many of the UMDPs are rife with UM-specific information that is not relevant or correct in LFRic (and some contain a lot of information that is out-of-date for the UM too).  At some point we need to read through our docs properly and tidy all this up.  While we are porting the docs, this is probably a good time to try and do this (though the initial porting and subsequent tidying-up don't all have to be done in a single Pull Request!)
