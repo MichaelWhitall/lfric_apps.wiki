@@ -5,18 +5,49 @@ The UM model-physics code was ported into LFRic some time ago, but initially the
 The UMDPs are still maintained consistent with the UM in the [um_doc](https://github.com/MetOffice/um_doc) repository (latest build: [umdp.html](https://upgraded-adventure-jznrmqp.pages.github.io/umdp.html)).  These are written in latex source and built as PDF files.  Meanwhile, the [lfric_apps documentation](https://github.com/MetOffice/lfric_apps/tree/main/documentation) (latest build: [lfric_apps/science_guide/index.html](https://metoffice.github.io/lfric_apps/science_guide/index.html)) is written in Sphinx / [ReStructuredText](https://restructuredtext-guide.readthedocs.io/en/latest/ch_syntax.html) (aka ReST, a markdown language used to build html for "read the docs" style web-pages).  Therefore, to port existing documentation from the UM to LFRic, a wholesale reformatting of the UMDP latex source into ReST is required.
 
 This porting and reformatting can be done in the following stages:
+
    - Create a branch in the lfric_apps repository.
-   - Find the science section where you want to add your new document.  This will be in your new lfric_apps branch, under `documentation/source/science_guide/<science_section_name>` (where `<science_section_name>` will be one of `convection_schemes`, `turbulence_schemes`, `cloud_schemes`, etc.  If the section you want to add a document under doesn't exist yet, create a new directory for it.  Then in that directory create a file called `index.rst`.  Populate this file with the section title and description (see the `index.rst` file in another existing section for an example / to copy the correct syntax). `cd` into the <science_section_name> directory.
+
+   - Find the science section where you want to add your new document.  This will be in your new lfric_apps branch, under `documentation/source/science_guide/<science_section_name>` (where `<science_section_name>` will be one of `convection_schemes`, `turbulence_schemes`, `cloud_schemes`, etc.  If the section you want to add a document under doesn't exist yet, create a new directory for it.  Then in that directory create a file called `index.rst`.  Populate this file with the section title and description (see the `index.rst` file in another existing section for an example / to copy the correct syntax).  Also copy the file `blank.svg` from another section into yours (used in figure formatting; see later). `cd` into the <science_section_name> directory.
+
    - Copy the latex source from the [um_doc repository](https://github.com/MetOffice/um_doc) (including the required figures, include files, bibtex file) into the <science_section_name> directory.  Check any paths to included files specified in the latex source; change these if needed to point to the files you've copied into the current directory.
-   - Convert the figures to `.svg` format, e.g. using the ImageMagick `convert` utility:
+
+   - Convert the figures to `.svg` format, e.g. using the ImageMagick `convert` utility:\
      `convert -density 300 -background white -flatten <filename>.eps <filename>.svg`
-   - First pass at converting the main document source from `.tex` to `.rst` using the `pandoc` utility:
-     `module load pandoc`
-     `pandoc -s -f latex -t rst -o <filename>.rst <filename>.tex`
+
+   - First pass at converting the main document source from `.tex` to `.rst` using the `pandoc` utility:\
+     `module load pandoc`\
+     `pandoc -s -f latex -t rst -o <filename>.rst <filename>.tex`\
      This will create the new document source-file in ReST format.  However `pandoc` is a somewhat blunt instrument and you'll initially find the cross-referencing, figures and bibliography are all broken! (for now, set the name of the new `.rst` file the same as the existing `.tex` file (except for the file extension), and don't delete the original `.tex` file yet (we'll need to extract a little more information from it to fix some formatting errors in the `.rst` file).
-   - We can now auto-fix many of the formatting problems in the `pandoc` output, using a stack of python scripts which I got copilot to create based on examples of the problems.  The AI-generated code used to do this is currently in my home directory in `/home/users/michael.whitall/python/umdp_corrections.sh` (this wrapper script calls numerous python scripts contained in the same directory).  These script makes the following changes:
+
+   - We can now auto-fix many of the formatting problems in the `pandoc` output, using a stack of python scripts which I got copilot to create based on examples of the problems.  The AI-generated code used to do this is currently in my home directory in `/home/users/michael.whitall/python/umdp_corrections.sh` (this wrapper script calls numerous python scripts contained in the same directory).  These scripts makes the following changes to fix formatting problems:
       - Re-instate cross-referencing labels for latex math `align` regions (`pandoc` loses these for some reason).
       - Split math `align` regions into separate rst math blocks (seems to be the only way to allow cross-referencing individual equations within these blocks).
+      - Convert tables from "grid-table" syntax to "list-table".  `pandoc` automatically outputs all tables as "grid-table" (basically tables written using complicated "ASCII art"); these are inflexible / hard to work with (e.g. all wrapping of text within cells has to be done manually, and cross-referencing or math inside cells is a nightmare...)  Luckily ReST provides a much nicer "list-table" format for making tables (crucially lets you write source lines of any length in a cell and wraps the text within the cell automatically).
+      - Fix broken figures.  None of the figures display after running `pandoc`.  This is partly because it copies the image filenames from the latex source, but these need to be changed to point to the `.svg` files instead of the `.eps` files.  But `pandoc` also garbles the formatting and somehow loses all the figure captions (the script fetches these from the latex source and reinstates them in the rst file).  A note on how the script formats figures... `pandoc`'s `.. figure` blocks each point to a single graphics file, so by default they don't permit multi-panel figures (which are fairly ubiquitous in science docs!)  The workaround I've currently used is to make the main `.. figure` statement point to a blank graphics file (`blank.svg`), and then insert the actual figure graphics in a `list-table` contained in the figure legend.  Multi-panel figures can then be constructed by inserting each panel image in its own `list-table` cell.  The only visible symptom of this work-around is that the caption appears above the image instead of below (since ReST puts the "legend" underneath the "caption").
+      - Reinstate the bibliography, and fix the formatting for all the citations.  `pandoc` doesn't seem to read the `.bib` file used by the latex source, so there is no references section and all citations are broken.  The script repairs all this by reading it from the `.bib` file.  NOTE: currently the name of the `.bib` file is hard-coded to be `refs.bib` in `umdp_corrections.sh`.  You'll need to either change the name of your bib file to that, or edit the script to read the right bib file.
+      - Fix equation cross-referencing (`pandoc` doesn't format this correctly; the in-line references to displayed equations don't work).  The script restores latex-style numbering of equations and cross-referencing by number, like in latex.
+      - Fix figure cross-referencing (`pandoc` doesn't format this correctly...).  The script restores numbering of figures and cross-referencing by number, like in latex.
+      - Fix section cross-referencing (`pandoc` tries to retain section cross-referencing by number, except sections are no-longer numbered, and the now-useless numbers in the cross-references are just hard-wired in the text).  I failed to find a way to make ReST number sections automatically like latex does.  So instead, the script edits the cross-references to reference sections by title.  Its not as succinct, but at least it works!
+      - Miscellaneous other formatting corrections (remove spurious spaces and indents which cause syntax errors, remove certain latex math directives which don't render in ReST...).
 
-   - Manually fix a few other formatting issues I spotted that were one-offs or didn't lend themselves to automation.
-   - Automate further changes to meet the lfric_core style guide (add copyright header etc).
+   - The script also makes a few changes just to make the `.rst` source comply with the [LFRic documentation style guide](https://metoffice.github.io/lfric_core/how_to_contribute/style_guides/documentation_style_guide.html):
+      - Copyright notice added at start of file.
+      - Standardise format for section, subsection, subsubsection headers.
+      - Source lines longer than 80 characters are split-up.
+
+   - try building the doc!  This is done by:\
+     `cd <my_lfric_apps_clone_dir>/documentation`\
+     `ml use ~lfricadmin/lmod`\
+     `ml lfric`\
+     `make clean html`\
+     The built lfric_apps documentation can then be viewed:
+     `firefox build/html/index.html &`
+
+   - In most cases, you'll likely need to manually fix a few other formatting issues that are one-offs or didn't lend themselves to automation via python scripts.  Check the output from the above make of the docs for errors or warnings (the make prints these directly to your terminal when you run it; it usually still succeeds even if there are errors, but parts of the doc may not display correctly).
+
+   - If you want to share a link to the docs built from your branch (e.g. so people reviewing your change can see it), copy the built html into your public_html directory:\
+     `mkdir ~/public_html/<my_branch_html>
+     `cp -r <my_lfric_apps_clone_dir>/documentation/build/html/* ~/public_html/<my_branch_html>/.`\
+     The built doc can then be viewed in a web-browser from windows at:\
+     `https://wwwspice/~user.name/<my_branch_html>/science_guide/<science_section_name>/<filename>.html`
