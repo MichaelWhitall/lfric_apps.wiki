@@ -12,7 +12,7 @@ This porting and reformatting can be done in the following stages:
      `documentation/source/science_guide/<science_section_name>`\
       (where `<science_section_name>` will be one of `convection_schemes`, `turbulence_schemes`, `cloud_schemes`, etc).  If the section you want to add a document under doesn't exist yet, create a new directory for it.  Then in that directory create a file called `index.rst`.  Populate this file with the section title and description (see the `index.rst` file in another existing section for an example / to copy the correct syntax).  Also copy the file `blank.svg` from another section into yours (used in figure formatting; see later). `cd` into the `documentation/source/science_guide/<science_section_name>` directory.
 
-   - Copy the latex source for the UMDP you want to port from the [um_doc repository](https://github.com/MetOffice/um_doc) (including the required figures, include files, bibtex file) into the `<science_section_name>` directory.  Check any paths to included files specified in the latex source; change these if needed to point to the files you've copied into the current directory.
+   - Copy the latex source for the UMDP you want to port from the [um_doc repository](https://github.com/MetOffice/um_doc) (including the required figures, include files, bibtex file) into the `<science_section_name>` directory in your branch.  Check any paths to included files specified in the latex source; change these if needed to point to the files you've copied into the current directory.
 
    - Convert the figures to `.svg` format, e.g. using the ImageMagick `convert` utility:\
      `convert -density 300 -background white -flatten <filename>.eps <filename>.svg`
