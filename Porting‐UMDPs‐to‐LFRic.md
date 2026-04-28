@@ -38,7 +38,7 @@ This porting and reformatting can be done in the following stages:
       - Standardise format for section, subsection, subsubsection headers.
       - Source lines longer than 80 characters are split-up.
 
-   - try building the doc!  This is done by:\
+   - Try building the doc!  This is done by:\
      `cd <my_lfric_apps_clone_dir>/documentation`\
      `ml use ~lfricadmin/lmod`\
      `ml lfric`\
