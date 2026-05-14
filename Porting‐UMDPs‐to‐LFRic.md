@@ -15,7 +15,7 @@ This porting and reformatting can be done in the following stages:
    - Copy the latex source for the UMDP you want to port from the [um_doc repository](https://github.com/MetOffice/um_doc) (including the required figures, include files, bibtex file) into the `<science_section_name>` directory in your branch.  Check any paths to included files specified in the latex source; change these if needed to point to the files you've copied into the current directory.
 
    - In the preamble section of the latex source file (before the `\begin{document}`), add this line:\
-     `\newcommand{\citeumdp}[1]{:umdp:<nowiki>`#1<nowiki>`}`\
+     `\newcommand{\citeumdp}[1]{:umdp:```#1```}`\
      The UMDP latex source uses a custom macro `\citeumdp` to do inter-document citations.  But this macro isn't defined in the latex source (its in a UMDP-specific class or sty file).  We'll want to replace these `\citeumdp` instances with linked cross-references to the relevant other lfric_apps doc, but we can't do that until all the docs have been ported.  So for now we just want to insert placeholders so we can script the inter-doc cross-referencing later.  The pandoc utility (which we'll run below) unfortunately just deletes references to undefined custom macros.  So we need to ensure the `\citeumdp` macro is defined in the doc *before* running pandoc, or we'll lose the placeholders.
 
    - Convert the figures to `.svg` format, e.g. using the ImageMagick `convert` utility:\
