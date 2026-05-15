@@ -22,7 +22,7 @@ This porting and reformatting can be done in the following stages:
      `inkscape <filename>.eps --export-type=svg`
 
      Failing that, you can also try the ImageMagick `convert` utility:\
-     `convert -density 300 -background white -flatten <filename>.eps <filename>.svg`
+     `convert -density 300 -background white -flatten <filename>.eps <filename>.svg`\
      (but I've had problems with this changing colour figures to black-and-white).
 
    - First pass at converting the main document source from `.tex` to `.rst` using the `pandoc` utility:\
