@@ -18,8 +18,12 @@ This porting and reformatting can be done in the following stages:
      ```\newcommand{\citeumdp}[1]{:umdp:`#1`}```\
      The UMDP latex source uses a custom macro `\citeumdp` to do inter-document citations.  But this macro isn't defined in the latex source (its in a UMDP-specific class or sty file).  We'll want to replace these `\citeumdp` instances with linked cross-references to the relevant other lfric_apps doc, but we can't do that until all the docs have been ported.  So for now we just want to insert placeholders so we can script the inter-doc cross-referencing later.  The pandoc utility (which we'll run below) unfortunately just deletes references to undefined custom macros.  So we need to ensure the `\citeumdp` macro is defined in the doc *before* running pandoc, or we'll lose the placeholders.
 
-   - Convert the figures to `.svg` format, e.g. using the ImageMagick `convert` utility:\
+   - Convert the figures to `.svg` format, e.g. using inkscape:\
+     `inkscape <filename>.eps --export-type=svg`
+
+     Failing that, you can also try the ImageMagick `convert` utility:\
      `convert -density 300 -background white -flatten <filename>.eps <filename>.svg`
+     (but I've had problems with this changing colour figures to black-and-white).
 
    - First pass at converting the main document source from `.tex` to `.rst` using the `pandoc` utility:\
      `module load pandoc`\
