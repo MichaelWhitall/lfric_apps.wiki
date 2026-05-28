@@ -6,7 +6,7 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
 
 This porting and reformatting can be done in the following stages:
 
-   - Create a branch in the lfric_apps repository.
+   - Create a branch in the lfric_apps repository and `cd` into it / `git switch` into it in your local clone of lfric_apps.
 
    - Find the science section where you want to add your new document.  This will be in your new lfric_apps branch, under:\
      `documentation/source/science_guide/<science_section_name>`\
@@ -32,8 +32,24 @@ This porting and reformatting can be done in the following stages:
      `pandoc -s -f latex -t rst -o <filename>.rst <filename>.tex`\
      This will create the new document source-file in ReST format.  However `pandoc` is a somewhat blunt instrument and you'll initially find the cross-referencing, figures and bibliography are all broken! (for now, set the name of the new `.rst` file the same as the existing `.tex` file (except for the file extension), and don't delete the original `.tex` file yet (we'll need to extract a little more information from it to fix some formatting errors in the `.rst` file).
 
-   - We can now auto-fix many of the formatting problems in the `pandoc` output, using a stack of python scripts which I got copilot to create based on examples of the problems.  The AI-generated code used to do this is in a github repository here: https://github.com/MichaelWhitall/umdp_fixes.  These scripts make the following changes to fix formatting problems:
-      - `restore_eqnarray_labels.py`: Re-instate cross-referencing labels for latex math `align` regions (`pandoc` loses these for some reason).
+   - We can now auto-fix many of the formatting problems in the `pandoc` output, using a stack of python scripts which I got copilot to create based on examples of the problems.  The AI-generated code used to do this is in a github repository here: https://github.com/MichaelWhitall/umdp_fixes.  To run this, first download a copy to a location of your choice:\
+     `cd <script_dir>`\
+     `curl -L https://github.com/MichaelWhitall/umdp_fixes/archive/refs/heads/main.zip -o repo.zip`\
+     `unzip repo.zip`\
+     The script files will then be in `<script_dir>/umdp_fixes-main`.\
+     Now go back to your branch in your git clone of lfric_apps, to the directory containing your newly ported document:\
+     `cd <my_clone>/documentation/source/science_guide/<science_section_name>`\
+     and run all the python scripts you just downloaded via the provided bash shell wrapper:\
+     `<script_dir>/umdp_fixes-main/main.sh <filename>.rst`
+
+     Or if you prefer, you can of course run the python scripts individually:
+     `module load scitools`\
+     `python <script_dir>/umdp_fixes-main/<script_name>.py <filename>.rst`
+     where `<script_name>` is one of the scripts listed below.
+     You might want to do this in order to commit the changes made by the scripts in small, traceable steps, as the running all of them at once will likely make wholesale changes to the file (there are a huge number of problems to fix after just running pandoc!)
+
+     Here are the available scripts and what they do:
+      - **restore_eqnarray_labels**: Re-instate cross-referencing labels for latex math `align` regions (`pandoc` loses these for some reason).
       - `split_aligned_equations.py`: Split math `align` regions into separate rst math blocks if individual equations within the `align` need to be labeled and cross-referenced (ReST only allows labeling a whole math block, not individual lines within it).
       - `convert_tables.py`: Convert tables from "grid-table" syntax to "list-table".  `pandoc` automatically outputs all tables as "grid-table" (basically tables written using complicated "ASCII art"); these are inflexible / hard to work with (e.g. all wrapping of text within cells has to be done manually, and cross-referencing or math inside cells is a nightmare...)  Luckily ReST provides a much nicer "list-table" format for making tables (crucially lets you write source lines of any length in a cell and wraps the text within the cell automatically).
       - `fix_figures_from_latex.py`: Fix broken figures.  None of the figures display after running `pandoc`.  This is partly because it copies the image filenames from the latex source, but these need to be changed to point to the `.svg` files instead of the `.eps` files.  But `pandoc` also garbles the formatting and somehow loses all the figure captions (the script fetches these from the latex source and reinstates them in the rst file).  A note on how the script formats figures... `pandoc`'s `.. figure` blocks each point to a single graphics file, so by default they don't permit multi-panel figures (which are fairly ubiquitous in science docs!)  The workaround I've currently used is to make the main `.. figure` statement point to a blank graphics file (`blank.svg`), and then insert the actual figure graphics in a `list-table` contained in the figure legend.  Multi-panel figures can then be constructed by inserting each panel image in its own `list-table` cell.  The only visible symptom of this work-around is that the caption appears above the image instead of below (since ReST puts the "legend" underneath the "caption").
