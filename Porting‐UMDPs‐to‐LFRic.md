@@ -42,7 +42,7 @@ This porting and reformatting can be done in the following stages:
      and run all the python scripts you just downloaded via the provided bash shell wrapper:\
      `<script_dir>/umdp_fixes-main/main.sh <filename>.rst`
 
-     Or if you prefer, you can of course run the python scripts individually:
+     Or if you prefer, you can of course run the python scripts individually:\
      `module load scitools`\
      `python <script_dir>/umdp_fixes-main/<script_name>.py <filename>.rst`
      where `<script_name>` is one of the scripts listed below.
