@@ -46,7 +46,7 @@ This porting and reformatting can be done in the following stages:
      `module load scitools`\
      `python <script_dir>/umdp_fixes-main/<script_name>.py <filename>.rst`
      where `<script_name>` is one of the scripts listed below.
-     You might want to do this in order to commit the changes made by the scripts in small, traceable steps, as the running all of them at once will likely make wholesale changes to the file (there are a huge number of problems to fix after just running pandoc!)
+     You might want to do this in order to commit the changes made by each script in a small, traceable step (running all of them at once will likely make wholesale changes to the file; there are a huge number of problems to fix after just running pandoc!)
 
      Here are the available scripts and what they do:
       - **restore_eqnarray_labels**: Re-instate cross-referencing labels for latex math `align` regions (`pandoc` loses these for some reason).
@@ -57,11 +57,23 @@ This porting and reformatting can be done in the following stages:
       - `fix_eq_refs.py`, `fix_figure_refs.py`, `fix_table_refs.py`: Fix cross-referencing of equations, figures and tables (`pandoc` doesn't format these correctly; the in-line references to displayed equations don't work, and the refs to figures and tables have the numbers hardwired in the source so won't update if more are added).  The script restores latex-style numbering of equations and cross-referencing by number, like in latex.
       - `fix_section_refs.py`: Fix section cross-referencing (`pandoc` tries to retain section cross-referencing by number, except sections are no-longer numbered, and the now-useless numbers in the cross-references are just hard-wired in the text).  I failed to find a way to make ReST number sections automatically like latex does.  So instead, the script edits the cross-references to reference sections by title.  Its not as succinct, but at least it works!
       - `fix_umdp_refs.py` : Unfortunately pandoc even manages to mangle the placeholders we put in for inter-doc references (``` ` ``` characters get converted to apostrophes); correct for this.
-      - `fix_dashes.py`, `remove_ensuremath.py`, `fix_multiline_inline_math.py`: Miscellaneous other formatting corrections (remove spurious spaces and indents which cause syntax errors, remove certain latex math directives which don't render in ReST...).
+      - `fix_dashes.py` : Remove spurious white-spaces after dashes which break ReST list blocks.
+      - `fix_mathjax_compat.py` : Remove or convert certain latex math directives which don't render correctly in ReST.
+      - `fix_subequations_blocks.py` : Change certain unsupported latex constructs for putting multiple equations in a block (e.g. "subequations") into "aligned" math blcoks which are supported.
+      - `fix_multiline_inline_math.py` : Fix in-line math regions split over multiple source lines, which pandoc breaks by getting the indentation of the continuation line wrong.
+      - `fix_math_in_emphasis.py` : Fix in-line math nested inside bold or italic text (ReST doesn't support this and just renders the math syntax verbatim).
+      - `fix_pandoc_footnotes.py` : Label and automatically number footnotes (pandoc gives them hardwired numbers, which will then break if a new footnote is added between 2 existing ones).
+      - `reinstate_author_affiliations.py` : Some footnotes seem to disappear after running pandoc (namely those in the header section, often used to specify author affiliations); this script reinstates those from the latex source.
+      - `remove_trailing_whitespace.py` : pandoc and some of the earlier scripts can leave stray spaces at the ends of some lines (and some of the UMDP latex source has these already!)  This script tidies them up.
 
-   - The script also makes a few changes just to make the `.rst` source comply with the [LFRic documentation style guide](https://metoffice.github.io/lfric_core/how_to_contribute/style_guides/documentation_style_guide.html):
+      The bash wrapper script also includes the following command to convert non-ASCII characters to ASCII:\
+      `iconv -f UTF-8 -t ASCII//TRANSLIT <filename>.rst > tmp.rst`\
+      `mv tmp.rst <filename>.rst`\
+      This removes a lot of unicode fancy apostrophes and quotation marks created by pandoc.  Annoyingly it also gets rid of accents or double-dots above letters, which are common in author names in the bibliography (these don't seem to be supported in ASCII?)
+
+      There are also some scripts to make a few changes just to make the `.rst` source comply with the [LFRic documentation style guide](https://metoffice.github.io/lfric_core/how_to_contribute/style_guides/documentation_style_guide.html):
       - `add_copyright.py`: Copyright notice added at start of file.
-      - `fix_subsubsection_underlines.py`: Standardise format for section, subsection, subsubsection headers.
+      - `fix_subsubsection_underlines.py`: Standardise format for section, subsection, subsubsection, paragraph headers.
       - `split_long_rst_lines.py`: Source lines longer than 80 characters are split-up.
 
    - Try building the doc!  This is done by:\
