@@ -32,7 +32,7 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
 1. First pass at converting the main document source from `.tex` to `.rst` using the `pandoc` utility:\
    `module load pandoc`\
    `pandoc -s -f latex -t rst -o <filename>.rst <filename>.tex`\
-   This will create the new document source-file in ReST format.  However `pandoc` is a somewhat blunt instrument and you'll initially find the cross-referencing, figures and bibliography are all broken! (for now, set the name of the new `.rst` file the same as the existing `.tex` file (except for the file extension), and don't delete the original `.tex` file yet (we'll need to extract a little more information from it to fix some formatting errors in the `.rst` file).
+   This will create the new document source-file in ReST format (we've setting the name of the new `.rst` file the same as the existing `.tex` file, except for the file extension).  However `pandoc` is a somewhat blunt instrument and you'll initially find the cross-referencing, figures and bibliography are all broken, and many other formatting errors!  Don't delete the original `.tex` file yet (we'll need to extract a little more information from it to fix some formatting errors in the `.rst` file).
 
 1. We can now auto-fix many of the formatting problems in the `pandoc` output, using a stack of python scripts which I got copilot to create based on examples of the problems.  The AI-generated code used to do this is in a github repository here: https://github.com/MichaelWhitall/umdp_fixes.  To run this, first download a copy to a location of your choice:\
    `cd <script_dir>`\
