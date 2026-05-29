@@ -8,9 +8,9 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
 
 # Suggested steps to port and reformat a latex UMDP in ReST in the lfric_apps science docs
 
-   - Create a branch in the lfric_apps repository and `cd` into it / `git switch` into it in your local clone of lfric_apps.
+   #. Create a branch in the lfric_apps repository and `cd` into it / `git switch` into it in your local clone of lfric_apps.
 
-   - Find the science section where you want to add your new document.  This will be in your new lfric_apps branch, under:\
+   #. Find the science section where you want to add your new document.  This will be in your new lfric_apps branch, under:\
      `documentation/source/science_guide/<science_section_name>`\
       (where `<science_section_name>` will be one of `convection_schemes`, `turbulence_schemes`, `cloud_schemes`, etc).  If the section you want to add a document under doesn't exist yet, create a new directory for it.  Then in that directory create a file called `index.rst`.  Populate this file with the section title and description (see the `index.rst` file in another existing section for an example / to copy the correct syntax).  Also copy the file `blank.svg` from another section into yours (used in figure formatting; see later). `cd` into the `documentation/source/science_guide/<science_section_name>` directory.
 
