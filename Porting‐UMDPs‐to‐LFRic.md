@@ -8,7 +8,7 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
 
 # Suggested steps to port and reformat a latex UMDP to ReST in the lfric_apps science docs
 
-1. Create a branch in the lfric_apps repository and `cd` into it / `git switch` into it in your local clone of lfric_apps.
+1. Create a branch in the lfric_apps repository and `git switch` into it in your local clone of lfric_apps.
 
 1. Find the science section where you want to add your new document.  This will be in your new lfric_apps branch, under:\
    `documentation/source/science_guide/<science_section_name>`\
