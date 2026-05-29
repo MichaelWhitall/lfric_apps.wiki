@@ -6,7 +6,7 @@ The UM model-physics code was ported into LFRic some time ago, but initially the
 
 The UMDPs are still maintained consistent with the UM in the [um_doc](https://github.com/MetOffice/um_doc) repository (latest build: [umdp.html](https://upgraded-adventure-jznrmqp.pages.github.io/umdp.html)).  These are written in latex source and built as PDF files.  Meanwhile, the [lfric_apps documentation](https://github.com/MetOffice/lfric_apps/tree/main/documentation) (latest build: [lfric_apps/science_guide/index.html](https://metoffice.github.io/lfric_apps/science_guide/index.html)) is written in Sphinx / [ReStructuredText](https://restructuredtext-guide.readthedocs.io/en/latest/ch_syntax.html) (aka ReST, a markdown language used to build html for "read the docs" style web-pages).  Therefore, to port existing documentation from the UM to LFRic, a wholesale reformatting of the UMDP latex source into ReST is required.
 
-# Suggested steps to port and reformat a latex UMDP in ReST in the lfric_apps science docs
+# Suggested steps to port and reformat a latex UMDP to ReST in the lfric_apps science docs
 
 1. Create a branch in the lfric_apps repository and `cd` into it / `git switch` into it in your local clone of lfric_apps.
 
