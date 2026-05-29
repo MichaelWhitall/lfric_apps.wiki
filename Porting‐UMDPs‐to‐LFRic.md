@@ -48,7 +48,7 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
    `module load scitools`\
    `python <script_dir>/umdp_fixes-main/<script_name>.py <filename>.rst`
    where `<script_name>` is one of the scripts listed below.
-   You might want to do this in order to commit the changes made by each script in a small, traceable step (running all of them at once will likely make wholesale changes to the file; there are a huge number of problems to fix after just running pandoc!)
+   You might want to do this in order to check the changes made by each script as you go, and commit each change in a small, traceable step (running all of them at once will likely make wholesale changes to the file; there are a huge number of problems to fix after just running pandoc!)
 
    Here are the available scripts and what they do:
    - **restore_eqnarray_labels**: Re-instate cross-referencing labels for latex math `align` regions (`pandoc` loses these for some reason).
