@@ -41,7 +41,7 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
    The script files will then be in `<script_dir>/umdp_fixes-main`.\
    Now go back to your branch in your git clone of lfric_apps, to the directory containing your newly ported document:\
    `cd <my_clone>/documentation/source/science_guide/<science_section_name>`\
-   and run all the python scripts you just downloaded via the provided bash shell wrapper:\
+   and run all the python scripts you just downloaded via the provided bash shell wrapper script:\
    `<script_dir>/umdp_fixes-main/main.sh <filename>.rst`
 
    Or if you prefer, you can of course run the python scripts individually:\
