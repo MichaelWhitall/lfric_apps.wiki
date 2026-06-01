@@ -50,6 +50,8 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
    where `<script_name>` is one of the scripts listed below.
    You might want to do this in order to check the changes made by each script as you go, and commit each change in a small, traceable step (running all of them at once will likely make wholesale changes to the file; there are a huge number of problems to fix after just running pandoc!)
 
+   If any of these scripts generate errors or warnings, or garble your document source in unexpected ways, *please report this to the script owner / maintainer (currently michael.whitall@metoffice.gov.uk).*
+
    Here are the available scripts and what they do:
    - **restore_eqnarray_labels**: Re-instate cross-referencing labels for latex math `align` regions (`pandoc` loses these for some reason).
    - **split_aligned_equations**: Split math `align` regions into separate rst math blocks if individual equations within the `align` need to be labeled and cross-referenced (ReST only allows labeling a whole math block, not individual lines within it).
