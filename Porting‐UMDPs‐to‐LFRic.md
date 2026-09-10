@@ -24,7 +24,8 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
 
 1. Convert the figures to `.svg` format, e.g. using inkscape:\
    `inkscape <filename>.eps --export-type=svg`\
-   (you might also need --export-dpi=300 to improve quality, but this increases file-size).
+   (you might also need --export-dpi=300 to improve quality, but this increases file-size).\
+   (to rotate, use --action=transform-rotate(:90) )
 
    Failing that, you can also try the ImageMagick `convert` utility:\
    `convert -density 300 -background white -flatten <filename>.eps <filename>.svg`\
