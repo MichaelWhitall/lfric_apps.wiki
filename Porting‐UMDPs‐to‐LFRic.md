@@ -23,8 +23,8 @@ The UMDPs are still maintained consistent with the UM in the [um_doc](https://gi
    The UMDP latex source uses a custom macro `\citeumdp` to do inter-document citations.  But this macro isn't defined in the latex source (its in a UMDP-specific class or sty file).  We'll want to replace these `\citeumdp` instances with linked cross-references to the relevant other lfric_apps doc, but we can't do that until all the docs have been ported.  So for now we just want to insert placeholders so we can script the inter-doc cross-referencing later.  The pandoc utility (which we'll run below) unfortunately just deletes references to undefined custom macros.  So we need to ensure the `\citeumdp` macro is defined in the doc *before* running pandoc, or we'll lose the placeholders.
 
 1. Convert the figures to `.svg` format, e.g. using inkscape:\
-   `inkscape <filename>.eps --export-type=svg`
-   (you might also need --export-dpi=300 to improve quality, but this increases file-size)
+   `inkscape <filename>.eps --export-type=svg`\
+   (you might also need --export-dpi=300 to improve quality, but this increases file-size).
 
    Failing that, you can also try the ImageMagick `convert` utility:\
    `convert -density 300 -background white -flatten <filename>.eps <filename>.svg`\
