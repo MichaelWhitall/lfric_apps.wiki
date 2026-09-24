@@ -1,8 +1,8 @@
 This page documents the changes to the model which are included in a CoMorph-CASIM package branch.  This merges together various branches affecting both schemes, for testing developments towards the Unified Physics configuration.
 
-The CoMorph-CASIM package branch: [vn3.2_comorph_casim](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_comorph_casim)
+**The CoMorph-CASIM package branch: [vn3.2_comorph_casim](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_comorph_casim)**
 
-Equivalent branch in the UM: [vn14.2_comorph_casim](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_comorph_casim)
+**Equivalent branch in the UM: [vn14.2_comorph_casim](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_comorph_casim)**
 
 | Description | Issue page | lfric_apps branch | Namelist changes to switch on | Equivalent UM branch |
 |-------------|------------|-------------------|-------------------------------|----------------------|
