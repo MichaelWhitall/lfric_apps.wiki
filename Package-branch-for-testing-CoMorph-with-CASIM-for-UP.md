@@ -1,2 +1,6 @@
-This page documents the changes to the model which are included in a CoMorph-CASIM package branch.  This merges together various branches affecting both schemes, for testing developments towards the Unified Physics configuration
+This page documents the changes to the model which are included in a CoMorph-CASIM package branch.  This merges together various branches affecting both schemes, for testing developments towards the Unified Physics configuration.
+
+| Description | Issue page | lfric_apps branch | Namelist changes to switch on | Equivalent UM branch |
+|-------------|------------|-------------------|-------------------------------|----------------------|
+| CoMorph KGO-preserving refactoring | https://github.com/MetOffice/lfric_apps/issues/713 | https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_comorph_refact2 | None (but need to run branch macro) | https://github.com/MichaelWhitall/um/compare/vn14.2_comorph_dev_lilf..MichaelWhitall:um:vn14.2_comorph_refact2?w=1 |
 
