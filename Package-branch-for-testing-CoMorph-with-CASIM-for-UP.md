@@ -20,5 +20,5 @@ Another branch still under testing / not merged into the package branch yet:
 Account for sub-grid inhomogeneity in CASIM autoconversion and accretion:<br>
 Currently documented on [casim Issue#14](https://github.com/MetOffice/casim/issues/14)<br>
 lfric_apps branch: [vn3.2_casim_inhom_rain](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_casim_inhom_rain?w=1)<br>
-UM branch: [vn14.2_casim_inhom_rain](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_casim_inhom_rain?w=1)<br>
+UM branch: [vn14.2_casim_inhom_rain](https://github.com/MichaelWhitall/um/compare/vn14.2_comorph_dev_lilf...MichaelWhitall:um:vn14.2_casim_inhom_rain?w=1)<br>
 CASIM branch: [vn3.2_inhom_rain](https://github.com/MetOffice/casim/compare/main...MichaelWhitall:casim:vn3.2_inhom_rain?w=1)
