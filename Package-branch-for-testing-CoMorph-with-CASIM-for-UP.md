@@ -4,7 +4,11 @@ This page documents the changes to the model which are included in a CoMorph-CAS
 
 **Equivalent branch in the UM: [vn14.2_comorph_casim](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_comorph_casim)**
 
-To setup a workflow's namelists consistent with the package branch meta-data, you need to run the package branch upgrade macro on your lfric_atm app:
+**Linked CASIM branch: [vn3.2_inhom_rain](https://github.com/MetOffice/casim/compare/main...MichaelWhitall:casim:vn3.2_inhom_rain)**
+
+To use these, modify the `dependencies.yaml` file in your workflow to include both the main package branch (lfric_apps or UM) _and_ the linked CASIM branch in the compile.
+
+You then need to setup the workflow's namelists consistent with the package branch meta-data.  To do this, run the package branch upgrade macro on your lfric_atm app:
 ```
 cd app/lfric_atm
 rose app-upgrade -M <path-to-copy-of-vn3.2_comorph_casim_test>/rose-meta -a vn3.2_t241
