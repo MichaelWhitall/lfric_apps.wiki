@@ -11,7 +11,7 @@ To use these, modify the `dependencies.yaml` file in your workflow to include bo
 You then need to setup the workflow's namelists consistent with the package branch meta-data.  To do this, run the package branch upgrade macro on your lfric_atm app:
 ```
 cd app/lfric_atm
-rose app-upgrade -M <path-to-copy-of-vn3.2_comorph_casim_test>/rose-meta -a vn3.2_t241
+rose app-upgrade -M <path-to-copy-of-vn3.2_comorph_casim_test>/rose-meta -a vn3.2_t041
 ```
 Where `<path-to-copy-of-vn3.2_comorph_casim_test>` is a path to a copy of the branch locally, e.g. in a git clone of lfric_apps.  Note that you need to use the meta-data from a copy of the branch _in-which the apply_macros.py script has been run_.  Otherwise, the branch's changes to the meta-data and upgrade macros for the physics schemes will not have been copied to the main lfric_atm meta-data and will not be visible to the rose app-upgrade command.  The apply_macros.py script has been run for this purpose in this "test branch":
 
