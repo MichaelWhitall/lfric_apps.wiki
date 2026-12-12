@@ -42,4 +42,4 @@ The following branches have been merged into the package so-far:
 | | | | | |
 | Bug-fix to turbulent wind-stress update by the boundary-layer implicit solver (affects frictional heating) | [#897](https://github.com/MetOffice/lfric_apps/issues/897) | [vn3.2_implicit_stress_fix](https://github.com/MetOffice/lfric_apps/compare/main...Adrian-Lock:lfric_apps:vn3.2_implicit_stress_fix) | None (fix hard-wired) | [vn14.2_implicit_stress_fix](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_implicit_stress_fix) |
 | | | | | |
-| Fix bug when calling boundary-layer implicit solver before convection | [#980](https://github.com/MetOffice/lfric_apps/issues/980) | https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_fix_blimp_b4_conv | None | Bug not present in UM |
+| Fix bug when calling boundary-layer implicit solver before convection | [#980](https://github.com/MetOffice/lfric_apps/issues/980) | [vn3.2_fix_blimp_b4_conv](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_fix_blimp_b4_conv) | None | Bug not present in UM |
