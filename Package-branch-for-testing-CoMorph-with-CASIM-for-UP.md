@@ -4,7 +4,7 @@ This page documents the changes to the model which are included in a CoMorph-CAS
 
 **Equivalent branch in the UM: [vn14.2_comorph_casim](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_comorph_casim)**
 
-**Linked CASIM branch: [vn3.2_comorph_casim](https://github.com/MetOffice/casim/compare/main...MichaelWhitall:casim:vn3.2_comorph_casm)**
+**Linked CASIM branch: [vn3.2_comorph_casim](https://github.com/MetOffice/casim/compare/main...MichaelWhitall:casim:vn3.2_comorph_casim)**
 
 To use these, modify the `dependencies.yaml` file in your workflow to include both the main package branch (lfric_apps or UM) _and_ the linked CASIM branch in the compile.
 
