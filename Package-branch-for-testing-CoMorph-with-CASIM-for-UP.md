@@ -4,7 +4,7 @@ This page documents the changes to the model which are included in a CoMorph-CAS
 
 **Equivalent branch in the UM: [vn14.2_comorph_casim](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_comorph_casim)**
 
-**Linked CASIM branch: [vn3.2_inhom_rain](https://github.com/MetOffice/casim/compare/main...MichaelWhitall:casim:vn3.2_inhom_rain)**
+**Linked CASIM branch: [vn3.2_comorph_casim](https://github.com/MetOffice/casim/compare/main...MichaelWhitall:casim:vn3.2_comorph_casm)**
 
 To use these, modify the `dependencies.yaml` file in your workflow to include both the main package branch (lfric_apps or UM) _and_ the linked CASIM branch in the compile.
 
@@ -38,7 +38,7 @@ The following branches have been merged into the package so-far:
 | | | | | |
 | CoMorph convective versus large-scale precip diagnostics | [#846](https://github.com/MetOffice/lfric_apps/issues/846) | [vn3.2_comorph_conv_precip_diag](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_comorph_conv_precip_diag?w=1) | None | [vn14.2_comorph-conv_precip_diag](https://github.com/MichaelWhitall/um/compare/vn14.2_comorph_dev_lilf...MichaelWhitall:um:vn14.2_comorph_conv_precip_diag?w=1) |
 | | | | | |
-| Extra CASIM global fixes (CASIM-PC2 coupling, CASIM activation of droplet number) | See PRs [#687](https://github.com/MetOffice/lfric_apps/pull/687), [#709](https://github.com/MetOffice/lfric_apps/pull/709), [#954](https://github.com/MetOffice/lfric_apps/pull/954) | [vn3.2_casim_pc2_ice_sublimation](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_casim_pc2_ice_sublimation?w=1) | `casim_activation='arg'` | ??? |
+| Extra CASIM global fixes (CASIM-PC2 coupling, CASIM activation of droplet number) | See PRs [#687](https://github.com/MetOffice/lfric_apps/pull/687), [#709](https://github.com/MetOffice/lfric_apps/pull/709), [#954](https://github.com/MetOffice/lfric_apps/pull/954) | [vn3.2_casim_pc2_ice_sublimation](https://github.com/MetOffice/lfric_apps/compare/main...MichaelWhitall:lfric_apps:vn3.2_casim_pc2_ice_sublimation?w=1)<br> + linked CASIM branch [vn3.2_activation_fix](https://github.com/MetOffice/casim/compare/main...MichaelWhitall:casim:vn3.2_activation_fix?w=1) | `casim_activation='arg'` | ??? |
 | | | | | |
 | Bug-fix to turbulent wind-stress update by the boundary-layer implicit solver (affects frictional heating) | [#897](https://github.com/MetOffice/lfric_apps/issues/897) | [vn3.2_implicit_stress_fix](https://github.com/MetOffice/lfric_apps/compare/main...Adrian-Lock:lfric_apps:vn3.2_implicit_stress_fix) | None (fix hard-wired) | [vn14.2_implicit_stress_fix](https://github.com/MetOffice/um/compare/main...MichaelWhitall:um:vn14.2_implicit_stress_fix) |
 | | | | | |
